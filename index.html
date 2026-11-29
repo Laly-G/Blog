@@ -39,6 +39,8 @@ p{margin:0 0 1rem}
 .item{border-top:1px solid var(--line);padding-top:1.3rem;margin-top:1.4rem}
 .item video,.item img{display:block;width:100%;max-height:460px;object-fit:contain;background:#000;border-radius:4px;margin:.6rem 0}
 .item img{background:var(--card)}
+.yt{position:relative;width:100%;aspect-ratio:16/9;margin:.6rem 0}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:4px}
 .item .d{font-size:.85rem;color:var(--soft);margin:0 0 .4rem}
 .item p{white-space:pre-line}
 .btn{font:600 .9rem "Bricolage Grotesque",Arial,sans-serif;background:var(--leaf);color:var(--paper);border:0;border-radius:6px;padding:.5rem 1rem;cursor:pointer}
@@ -305,6 +307,11 @@ window.EVIDENCIAS = [
     t: "Semana 5 · Jornada de siembra (10 de 10): Vista del área tras la siembra",
     d: "Cierre de la jornada: vista del área sembrada.",
     vid: ["media/videos/siembra-10.mp4"]
+  },
+  {
+    t: "Video en YouTube",
+    d: "Video complementario de la experiencia de reforestación.",
+    yt: ["THlBwHxegEc"]
   }
 ];
 </script>
@@ -330,6 +337,7 @@ a.appendChild(el("h4","",d.t));
 if(d.f)a.appendChild(el("p","d",d.f));
 if(d.d)a.appendChild(el("p","",d.d));
 (d.img||[]).forEach(function(s){var i=el("img");i.src=s;i.alt=d.t;i.loading="lazy";a.appendChild(i)});
+(d.yt||[]).forEach(function(id){var w=el("div","yt");var fr=el("iframe");fr.src="https://www.youtube-nocookie.com/embed/"+id;fr.title=d.t;fr.loading="lazy";fr.allowFullscreen=true;fr.setAttribute("allow","accelerometer; encrypted-media; gyroscope; picture-in-picture");fr.setAttribute("referrerpolicy","strict-origin-when-cross-origin");w.appendChild(fr);a.appendChild(w);var q=el("p","d"),l=el("a","","Ver en YouTube");l.href="https://www.youtube.com/watch?v="+id;l.target="_blank";l.rel="noopener noreferrer";q.appendChild(l);a.appendChild(q)});
 (d.vid||[]).forEach(function(s){
 var v=el("video");v.controls=true;v.preload="metadata";v.setAttribute("playsinline","");v.src=s;a.appendChild(v);
 var p=el("p","d"),l=el("a","","Abrir el video en otra pestaña");l.href=s;l.target="_blank";l.rel="noopener";p.appendChild(l);a.appendChild(p)});
