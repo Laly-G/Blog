@@ -324,8 +324,9 @@ window.EVIDENCIAS = [
   },
   {
     t: "Video resumen de la restauración en el humedal",
-    d: "Video presentación con el recorrido por la zona afectada, la charla con la comunidad y la jornada de siembra en el Humedal Laguna Río Viejo.",
-    vid: ["media/videos/evidencia-2.mp4"]
+    d: "Video presentación con el recorrido por la zona afectada, la charla con la comunidad y la jornada de siembra en el Humedal Laguna Río Viejo. Si no se reproduce arriba, míralo abajo en YouTube.",
+    vid: ["media/videos/evidencia-2.mp4"],
+    yt: ["q-KAVTQHPQE"]
   },
   {
     t: "Video en YouTube",
@@ -356,10 +357,10 @@ a.appendChild(el("h4","",d.t));
 if(d.f)a.appendChild(el("p","d",d.f));
 if(d.d)a.appendChild(el("p","",d.d));
 (d.img||[]).forEach(function(s){var i=el("img");i.src=s;i.alt=d.t;i.loading="lazy";a.appendChild(i)});
-(d.yt||[]).forEach(function(id){var w=el("div","yt");var fr=el("iframe");fr.src="https://www.youtube-nocookie.com/embed/"+id;fr.title=d.t;fr.loading="lazy";fr.allowFullscreen=true;fr.setAttribute("allow","accelerometer; encrypted-media; gyroscope; picture-in-picture");fr.setAttribute("referrerpolicy","strict-origin-when-cross-origin");w.appendChild(fr);a.appendChild(w);var q=el("p","d"),l=el("a","","Ver en YouTube");l.href="https://www.youtube.com/watch?v="+id;l.target="_blank";l.rel="noopener noreferrer";q.appendChild(l);a.appendChild(q)});
 (d.vid||[]).forEach(function(s){
 var v=el("video");v.controls=true;v.preload="metadata";v.setAttribute("playsinline","");v.src=s;a.appendChild(v);
 var p=el("p","d"),l=el("a","","Abrir el video en otra pestaña");l.href=s;l.target="_blank";l.rel="noopener";p.appendChild(l);a.appendChild(p)});
+(d.yt||[]).forEach(function(id){var w=el("div","yt");var fr=el("iframe");fr.src="https://www.youtube-nocookie.com/embed/"+id;fr.title=d.t;fr.loading="lazy";fr.allowFullscreen=true;fr.setAttribute("allow","accelerometer; encrypted-media; gyroscope; picture-in-picture");fr.setAttribute("referrerpolicy","strict-origin-when-cross-origin");w.appendChild(fr);a.appendChild(w);var q=el("p","d"),l=el("a","","Ver en YouTube");l.href="https://www.youtube.com/watch?v="+id;l.target="_blank";l.rel="noopener noreferrer";q.appendChild(l);a.appendChild(q)});
 if(d.url){var q=el("p"),k=el("a","",d.ul||"Ver enlace");k.href=d.url;k.target="_blank";k.rel="noopener noreferrer";q.appendChild(k);a.appendChild(q)}
 return a}
 var L=window.EVIDENCIAS||[],f=document.getElementById("feed");
